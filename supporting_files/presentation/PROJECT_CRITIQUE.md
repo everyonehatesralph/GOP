@@ -110,13 +110,13 @@ Code, labels, analysis, slides and even the defense guide were AI-drafted. The s
 | Member | Owns | Must be able to answer |
 |---|---|---|
 | **M1** | Data collection and ethics | How did we pick videos? How do we know there's no personal info? Why the 500-character limit? |
-| **M2** | Preprocessing | What does each cleaning step do? Why do Filipino words skip lemmatization? **Add at least 10 of your own Bisaya/Tagalog stopwords** to `PH_garbage/scripts/04_preprocess.py`. |
+| **M2** | Preprocessing | What does each cleaning step do? Why do Filipino words skip lemmatization? **Add at least 10 of your own Bisaya/Tagalog stopwords** to `PH_garbage/scripts/task2_preprocess.py`. |
 | **M3** | Translation and lexicons | Why translate first? What does the translation lose? What are VADER's cut-offs (±0.05) and why? |
 | **M4** | ML and evaluation | What is TF-IDF? Why macro F1? **Do the video-split fix below.** |
 
 ### The two analysis tasks (these make the project ours)
 
-- [ ] **Fix the split (M4, with help).** In `PH_garbage/scripts/08_ml.py`, add an evaluation where test videos
+- [ ] **Fix the split (M4, with help).** In `PH_garbage/scripts/task4_ml.py`, add an evaluation where test videos
       are never seen in training: use scikit-learn's `GroupKFold` with each comment's `source_url`
       as its group (`source_url` is in `PH_garbage/raw_comments.csv`). It's about a five-line change.
       Report **both** numbers (random split and unseen videos) and explain the difference in our own
@@ -128,9 +128,9 @@ Code, labels, analysis, slides and even the defense guide were AI-drafted. The s
 
 ### After the verification sheets are filled
 
-- [ ] Re-run `.\.venv\Scripts\python PH_garbage\scripts\08_ml.py`.
+- [ ] Re-run `.\.venv\Scripts\python PH_garbage\scripts\task4_ml.py`.
 - [ ] Copy the human–AI agreement and Cohen's kappa from `PH_garbage/ml_results.txt` into
-      `PH_garbage/presentation_slides/project/slides/labels.html` and `conclusion.html` (the `[__%]` and `[__]` blanks),
+      `supporting_files/presentation/slides/project/slides/labels.html` and `conclusion.html` (the `[__%]` and `[__]` blanks),
       and into the analysis Doc. Kappa above about 0.6 is usually called substantial agreement. If
       it's lower, **say so**. That's a finding, not a failure.
 

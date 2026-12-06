@@ -1,8 +1,12 @@
-"""Step 5 - translate comments to English so the lexicons can read them.
+"""OPTIONAL - not needed for the required outputs.
+Our team already translated the comments by hand (translations.csv), so we
+only run this if new comments are added and nobody has translated them yet.
+
+It translates comments to English so the lexicons can read them.
 
 Why: VADER, TextBlob and AFINN only know English words. A comment like
 "Grabe ang baho, walang disiplina" scores as neutral even though it is
-clearly negative. Step 6 scores BOTH the original and the English version.
+clearly negative. task3_lexicon.py scores BOTH the original and the English version.
 
 The translations are kept in supporting_files/data/translations.csv with
 two columns: text (the original comment) and text_en (the English version).
@@ -13,14 +17,18 @@ and English by itself. Google sometimes blocks this address for a while
 (error 429). Progress is saved after every batch, so just run it again later.
 
 How to run:
-    python PH_garbage/scripts/05_translate.py
+    python supporting_files/optional_scripts/translate_missing.py
 """
 import re
 import sys
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
+
+# The shared helpers (common.py) live with the main scripts, so tell Python where to look.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "PH_garbage" / "scripts"))
 
 from common import RAW_CSV, TRANSLATIONS_CSV, make_folders, read_csv, remove_placeholders, write_csv
 
@@ -112,7 +120,7 @@ def save_translations(translations):
 def main():
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run task1b_build_raw_comments.py first.")
     comments = read_csv(RAW_CSV)
 
     # Load the translations we already have.

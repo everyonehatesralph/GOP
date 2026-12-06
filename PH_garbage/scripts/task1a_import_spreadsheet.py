@@ -1,4 +1,4 @@
-"""Step 0 - copy the comments from our group spreadsheet into the project.
+"""Task 1, part A - copy the comments from our group spreadsheet into the project.
 
 Our spreadsheet has three columns:
     Article link | Page Name | Comment text
@@ -10,9 +10,9 @@ We only keep the comment text and the link of the public post. We do NOT
 keep the page name or any commenter name.
 
 How to run:
-    python PH_garbage/scripts/00_import_spreadsheet.py "path/to/Affective Computing.xlsx"
+    python PH_garbage/scripts/task1a_import_spreadsheet.py "path/to/Affective Computing.xlsx"
 
-Then run 03_build_raw.py.
+Then run task1b_build_raw_comments.py.
 """
 import sys
 

@@ -1,4 +1,8 @@
-"""Step 7 - make labeling sheets so the group can label comments by hand.
+"""OPTIONAL - not needed for the required outputs.
+Our labels are in supporting_files/data/labeling/ai_labels.csv, so we did not
+need this. It is here in case the group wants to label everything by hand.
+
+It makes labeling sheets so the group can label comments by hand.
 
 The ML model needs the correct answer (label) for each comment to learn from.
 This script splits the comments into one sheet per member:
@@ -19,9 +23,13 @@ Comments that already have a sheet are not given out again, so it is safe
 to run this again after collecting more comments.
 
 How to run:
-    python PH_garbage/scripts/07_make_label_sheets.py
+    python supporting_files/optional_scripts/make_label_sheets.py
 """
 import sys
+from pathlib import Path
+
+# The shared helpers (common.py) live with the main scripts, so tell Python where to look.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "PH_garbage" / "scripts"))
 
 from common import LABEL_DIR, RAW_CSV, make_folders, read_csv, write_csv
 
@@ -32,7 +40,7 @@ SEED = 42      # a fixed seed gives the same shuffle every time
 def main():
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run task1b_build_raw_comments.py first.")
     comments = read_csv(RAW_CSV)[["id", "text"]]
 
     # Find the comments that are already in a sheet.
@@ -62,7 +70,7 @@ def main():
         write_csv(sheet[["id", "text", "label"]], path)
         print(f"  {len(sheet):>4} comments -> {path.name}")
 
-    print("\nFill the 'label' column with pos / neg / neu / skip, then run 08_ml.py.")
+    print("\nFill the 'label' column with pos / neg / neu / skip, then run task4_ml.py.")
 
 
 if __name__ == "__main__":

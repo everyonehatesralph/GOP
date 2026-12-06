@@ -1,4 +1,4 @@
-"""Step 3 (Task 1) - build raw_comments.csv from the comments we collected.
+"""Task 1, part B - build raw_comments.csv from the comments we collected.
 
 Reads every CSV file in supporting_files/data/manual/ and joins them.
 (Files whose name starts with "_" are skipped, for example _TEMPLATE.csv.)
@@ -12,7 +12,7 @@ What this step does to the comments:
   5. gives every comment an id
 
 How to run:
-    python PH_garbage/scripts/03_build_raw.py
+    python PH_garbage/scripts/task1b_build_raw_comments.py
 """
 import re
 import sys
@@ -53,7 +53,7 @@ def load_collected_comments():
         tables.append(table[COLUMNS[1:]])        # every column except "id"
 
     if not tables:
-        sys.exit("No input files. Run 00_import_spreadsheet.py or add CSVs to supporting_files/data/manual/.")
+        sys.exit("No input files. Run task1a_import_spreadsheet.py or add CSVs to supporting_files/data/manual/.")
     return pd.concat(tables, ignore_index=True)
 
 

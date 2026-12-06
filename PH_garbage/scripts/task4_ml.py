@@ -1,12 +1,12 @@
-"""Step 8 (Task 4) - machine learning sentiment analysis.
+"""Task 4 - machine learning sentiment analysis.
 
 What this script does, in order:
-  1. loads the cleaned comments (step 4) and their sentiment labels
+  1. loads the cleaned comments (Task 2) and their sentiment labels
   2. splits them: 80% to train the models, 20% to test them
   3. turns the text into numbers with TF-IDF
   4. trains Logistic Regression and Naive Bayes
   5. measures accuracy, precision, recall, F1 and the confusion matrix
-  6. tests the lexicons (step 6) on the SAME test comments, so the
+  6. tests the lexicons (Task 3) on the SAME test comments, so the
      comparison between ML and lexicons is fair
   7. if we filled the verification sheets, compares our own labels with
      the main labels and tests every method on our labels
@@ -20,7 +20,7 @@ Files it makes:
   supporting_files/extras/ml_test_predictions.csv   each test comment with every method's guess
 
 How to run:
-    python PH_garbage/scripts/08_ml.py
+    python PH_garbage/scripts/task4_ml.py
 """
 import sys
 
@@ -50,7 +50,7 @@ LABEL_SHORTCUTS = {
 # A fixed seed makes the random train/test split the same on every run.
 SEED = 42
 
-# The lexicon columns made by step 6: (name in the column, name we show).
+# The lexicon columns made by task3_lexicon.py: (name in the column, name we show).
 LEXICON_METHODS = [("vader", "VADER"), ("textblob", "TextBlob"), ("afinn", "AFINN"),
                    ("majority", "Lexicon majority")]
 
@@ -83,7 +83,8 @@ def load_labels(folder, required=True):
     if not paths:
         if required:
             sys.exit("No label sheets in supporting_files/data/labeling/. "
-                     "Run 07_make_label_sheets.py and fill them in.")
+                     "Put ai_labels.csv there, or make sheets to fill in by hand with "
+                     "supporting_files/optional_scripts/make_label_sheets.py.")
         return empty_table, []
 
     tables = []
@@ -142,7 +143,7 @@ def build_model(classifier):
     """TF-IDF followed by a classifier, as one pipeline.
 
     TF-IDF settings:
-      tokenizer=str.split   the text is already cleaned in step 4, so just split on spaces
+      tokenizer=str.split   the text is already cleaned in Task 2, so just split on spaces
       ngram_range=(1, 2)    use single words and pairs of words
       min_df=2              ignore words that appear in only one comment
       sublinear_tf=True     a word repeated many times counts a little more, not many times more
@@ -322,7 +323,7 @@ def main():
     charts.setup()
     make_folders()
     if not CLEAN_CSV.exists():
-        sys.exit("PH_garbage/cleaned_comments.csv not found. Run 04_preprocess.py first.")
+        sys.exit("PH_garbage/cleaned_comments.csv not found. Run task2_preprocess.py first.")
 
     # ----- 1. Load the comments and their labels ---------------------------
     main_labels, problems = load_labels(LABEL_DIR)
@@ -373,7 +374,7 @@ def main():
         f"no words left after cleaning: {count_no_words}; held out for human verification: {len(verification_ids)})",
         f"Usable: {len(data)}  ->  train {len(train)} / test {len(test)}  (80/20 stratified split, seed {SEED})",
         "Label distribution: " + label_summary,
-        "TF-IDF: unigrams + bigrams, min_df=2, sublinear tf, on cleaned original text (step 4)",
+        "TF-IDF: unigrams + bigrams, min_df=2, sublinear tf, on cleaned original text (Task 2)",
         "",
     ]
 
@@ -446,7 +447,7 @@ def main():
                     lexicon_matrices.append((name, matrix, scores))
         plot_confusion_matrices(lexicon_matrices, classes, EXTRAS_DIR / "confusion_matrix_lexicons.png")
     else:
-        report.append("(lexicon_results.csv not found: run 06_lexicon.py to compare lexicons on the same test set)")
+        report.append("(lexicon_results.csv not found: run task3_lexicon.py to compare lexicons on the same test set)")
 
     # ----- Comparison table: every method, best first -------------------------
     score_table = pd.DataFrame(all_scores).T

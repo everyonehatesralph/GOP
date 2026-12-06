@@ -1,4 +1,4 @@
-"""Step 6 (Task 3) - lexicon-based sentiment with VADER, TextBlob and AFINN.
+"""Task 3 - lexicon-based sentiment with VADER, TextBlob and AFINN.
 
 A lexicon is a dictionary of words with a sentiment score. All three
 lexicons only know ENGLISH words, so we score every comment twice:
@@ -21,7 +21,7 @@ Files it makes:
   supporting_files/extras/lexicon_summary.txt   (numbers and examples for the slides)
 
 How to run:
-    python PH_garbage/scripts/06_lexicon.py
+    python PH_garbage/scripts/task3_lexicon.py
 """
 import sys
 from collections import Counter
@@ -246,7 +246,7 @@ def main():
     charts.setup()
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run task1b_build_raw_comments.py first.")
     results = read_csv(RAW_CSV)[["id", "text"]]
 
     # Attach the English translation of each comment (matched by the comment text).
@@ -262,10 +262,10 @@ def main():
         versions = ["orig", "en"]
     else:
         versions = ["orig"]
-        print("No translations found (step 5 skipped). Scoring original text only.")
+        print("No translations found in supporting_files/data/translations.csv. Scoring original text only.")
     if 0 < translated_count < len(results):
         print(f"WARNING: only {translated_count}/{len(results)} comments are translated. Untranslated rows use "
-              "the original text in the *_en columns. Finish step 5 for a fair comparison.")
+              "the original text in the *_en columns. Add the missing translations for a fair comparison.")
 
     # Score every comment, once per version.
     for version in versions:

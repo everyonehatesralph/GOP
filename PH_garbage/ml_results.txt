@@ -1,0 +1,86 @@
+ML-based sentiment analysis (TF-IDF + Logistic Regression / Naive Bayes)
+========================================================================
+Labels: AI-assisted labels (Claude, rubric in supporting_files/data/labeling/AI_LABELING_RUBRIC.md)
+Labeled comments: 1042  (skipped as spam/off-topic: 20; no words left after cleaning: 2; held out for human verification: 0)
+Usable: 1020  ->  train 816 / test 204  (80/20 stratified split, seed 42)
+Label distribution: negative 682 (67%), neutral 298 (29%), positive 40 (4%)
+TF-IDF: unigrams + bigrams, min_df=2, sublinear tf, on cleaned original text (Task 2)
+
+--- Logistic Regression -----------------------------------------------
+Vocabulary size: 1,245 terms
+Accuracy 0.770 | macro precision 0.640 | macro recall 0.630 | macro F1 0.634
+5-fold cross-validated macro F1: 0.581 +/- 0.047
+
+              precision    recall  f1-score   support
+
+    negative      0.850     0.831     0.840       136
+     neutral      0.641     0.683     0.661        60
+    positive      0.429     0.375     0.400         8
+
+    accuracy                          0.770       204
+   macro avg      0.640     0.630     0.634       204
+weighted avg      0.772     0.770     0.770       204
+
+Confusion matrix (rows = true label, columns = predicted):
+          negative  neutral  positive
+negative       113       21         2
+neutral         17       41         2
+positive         3        2         3
+
+--- Naive Bayes -------------------------------------------------------
+Vocabulary size: 1,245 terms
+Accuracy 0.765 | macro precision 0.514 | macro recall 0.460 | macro F1 0.465
+5-fold cross-validated macro F1: 0.488 +/- 0.008
+
+              precision    recall  f1-score   support
+
+    negative      0.762     0.963     0.851       136
+     neutral      0.781     0.417     0.543        60
+    positive      0.000     0.000     0.000         8
+
+    accuracy                          0.765       204
+   macro avg      0.514     0.460     0.465       204
+weighted avg      0.738     0.765     0.727       204
+
+Confusion matrix (rows = true label, columns = predicted):
+          negative  neutral  positive
+negative       131        5         0
+neutral         35       25         0
+positive         6        2         0
+
+--- Comparison on the same 204 test comments (sorted by macro F1) ----------
+                             accuracy  precision  recall     f1
+Logistic Regression             0.770      0.640   0.630  0.634
+Naive Bayes                     0.765      0.514   0.460  0.465
+AFINN (English)                 0.490      0.415   0.572  0.392
+Lexicon majority (English)      0.436      0.411   0.525  0.368
+AFINN (original)                0.353      0.421   0.542  0.337
+VADER (English)                 0.402      0.373   0.489  0.332
+Lexicon majority (original)     0.343      0.422   0.547  0.330
+VADER (original)                0.338      0.392   0.525  0.325
+TextBlob (English)              0.343      0.374   0.448  0.305
+TextBlob (original)             0.319      0.378   0.462  0.274
+
+Best by macro F1: Logistic Regression
+Note: with 204 test comments, differences under ~0.03 F1 are within noise.
+Macro F1 averages the three classes equally, so a method cannot win just by
+predicting the majority class. Prefer it over accuracy when classes are unbalanced.
+
+--- Words that push Logistic Regression toward each label --------------
+  negative  haha, grabe, gobyerno, davao, wala, hugawan, damak, dolomite, gyud, filipino, walang, walang disiplina, gusto, tapos, dugyot
+  neutral   plastic, dapat, bawat, waste, sana, garbage, must, mag, recycle, trash, disiplina, sarili, mamamayan, pagtatapon, multa
+  positive  tama, agree, denr, work, country, bayawan, malasakit, hope, paglilinis, mmda, level, good, like, tamang, god
+
+--- Sample mistakes by Logistic Regression (label -> predicted) ----------
+  [neutral -> negative] Hindi naman masama ang mangopya kung sa ikaaayos at ikagaganda ng sistema.
+  [negative -> neutral] I saw a post that they brought all the garbage in front of DENR office. Hence, the denr didn’t have the choice but to collect all rhe garbage. So pag nasa harap na nila, pwede at kaya naman pala mag collect
+  [neutral -> negative] Lambatin Nyo para nmn mabilis ng kaunti
+  [negative -> neutral] Toneladang basura .
+  [neutral -> negative] The government should lean into composting facilities to be honest.
+  [negative -> neutral] ng dahilan niyan - ANG KAWALAN NG DISIPLINA SA PAGTATAPON NG BASURA!!!!
+  [neutral -> positive] Check what progressive countries do.
+  [negative -> neutral] Ganyan ka disiplina ang mga Pilipino pagdating sa pagtatapon ng basura
+  [positive -> negative] Louya sa nang hipos ani pila ra ang sweldo ani nila salodo kaayo ko ani nila
+  [positive -> negative] The citizens cooperation is the hardest part. Big kudos to the LGU in making it happen. I hope Filipinos not only demand from their govt, but also exercise the discipline required themselves.
+  [negative -> neutral] Dapat mga crocodiles ang pupulot nyan
+  [neutral -> negative] Bilang mamamayan, umaamin ako sa aking kasalanan sa aking mga kababayanan at sa kalikasan.

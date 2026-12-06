@@ -1,4 +1,4 @@
-"""Step 4 (Task 2) - clean the comments.
+"""Task 2 - clean the comments.
 
 Reads raw_comments.csv and writes cleaned_comments.csv.
 
@@ -14,7 +14,7 @@ them in the slides:
                 (rivers -> river). This is the text the ML step uses.
 
 How to run:
-    python PH_garbage/scripts/04_preprocess.py
+    python PH_garbage/scripts/task2_preprocess.py
 """
 import re
 import sys
@@ -168,7 +168,7 @@ def main():
 
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run task1b_build_raw_comments.py first.")
     comments = read_csv(RAW_CSV)[["id", "text"]]
 
     # Run the four steps, one after another.
