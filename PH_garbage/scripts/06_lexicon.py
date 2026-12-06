@@ -15,13 +15,13 @@ How each lexicon gives a label:
   Majority  the label at least two of the three agree on (else neutral)
 
 Files it makes:
-  required_by_instructions/lexicon_results.csv
-  required_by_instructions/chart_lexicon_distribution.png
-  required_by_instructions/chart_vader_compound.png
+  PH_garbage/lexicon_results.csv
+  PH_garbage/chart_lexicon_distribution.png
+  PH_garbage/chart_vader_compound.png
   supporting_files/extras/lexicon_summary.txt   (numbers and examples for the slides)
 
 How to run:
-    python required_by_instructions/scripts/06_lexicon.py
+    python PH_garbage/scripts/06_lexicon.py
 """
 import sys
 from collections import Counter
@@ -246,7 +246,7 @@ def main():
     charts.setup()
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("required_by_instructions/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
     results = read_csv(RAW_CSV)[["id", "text"]]
 
     # Attach the English translation of each comment (matched by the comment text).

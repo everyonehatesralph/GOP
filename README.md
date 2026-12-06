@@ -17,7 +17,7 @@ The project has two folders:
 
 | Folder | What it is |
 |---|---|
-| `required_by_instructions/` | Only what the brief asks for: `raw_comments.csv`, `cleaned_comments.csv`, `lexicon_results.csv`, the lexicon summary charts, `ml_results.txt`, `confusion_matrix.png`, the slides in `presentation_slides/`, and the Python code that produces the outputs in `scripts/` |
+| `PH_garbage/` | Only what the brief asks for: `raw_comments.csv`, `cleaned_comments.csv`, `lexicon_results.csv`, the lexicon summary charts, `ml_results.txt`, `confusion_matrix.png`, the slides in `presentation_slides/`, and the Python code that produces the outputs in `scripts/` |
 | `supporting_files/` | The inputs and working material behind those files |
 | `supporting_files/data/` | Collected comments, translations, labels (`labeling/`), blind verification sheets (`verification/`) |
 | `supporting_files/extras/` | Extra charts, the lexicon summary and test predictions for the slides |
@@ -25,7 +25,7 @@ The project has two folders:
 
 ## Which script makes which deliverable
 
-| Task | Script | Deliverable (in `required_by_instructions/`; extras in `supporting_files/extras/`) |
+| Task | Script | Deliverable (in `PH_garbage/`; extras in `supporting_files/extras/`) |
 |---|---|---|
 | 1 Data collection | `00_import_spreadsheet.py`, `03_build_raw.py` | `raw_comments.csv` |
 | 2 Preprocessing | `04_preprocess.py` | `cleaned_comments.csv` |
@@ -51,7 +51,7 @@ Run every command from `D:\garbage`.
 **1. Import the group spreadsheet.** The sheet has three columns: Article link,
 Page Name, Comment text. Only the comment text and the post link are kept.
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\00_import_spreadsheet.py "path\to\Affective Computing.xlsx"
+.\.venv\Scripts\python PH_garbage\scripts\00_import_spreadsheet.py "path\to\Affective Computing.xlsx"
 ```
 This writes `supporting_files\data\manual\spreadsheet_comments.csv`.
 
@@ -68,26 +68,26 @@ the commenter's name.
 **3. Build `raw_comments.csv`.** This merges the sources, removes personal info,
 drops duplicates and very long comments, and reports the count per member.
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\03_build_raw.py
+.\.venv\Scripts\python PH_garbage\scripts\03_build_raw.py
 ```
 Add comments and repeat until it reports **1000+**.
 
 **4. Preprocess.** This writes one column per stage, which is handy for slide 4
 screenshots.
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\04_preprocess.py
+.\.venv\Scripts\python PH_garbage\scripts\04_preprocess.py
 ```
 
 **5. Translate to English.** It sends 10 comments per request, so 1000 comments
 take about 3–4 minutes. If it gets interrupted, re-run it and it resumes.
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\05_translate.py
+.\.venv\Scripts\python PH_garbage\scripts\05_translate.py
 ```
 
 **6. Run the lexicons.** This scores with VADER, TextBlob and AFINN on both the
 original and the English text.
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\06_lexicon.py
+.\.venv\Scripts\python PH_garbage\scripts\06_lexicon.py
 ```
 
 **7. Labels: AI-assisted, then verified by the group.**
@@ -95,7 +95,7 @@ All 1,394 comments were labeled by Claude following `supporting_files/data/label
 and saved in `supporting_files/data/labeling/ai_labels.csv`. To check those labels, each member labels 50
 random comments **blind** (without opening `ai_labels.csv`). The sheets were made with:
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\07b_make_verify_sheets.py
+.\.venv\Scripts\python PH_garbage\scripts\07b_make_verify_sheets.py
 ```
 They are already in `supporting_files\data\verification\verify_M1.csv` to `verify_M4.csv`. Fill the
 `label` column with `pos`, `neg`, `neu` or `skip` (spam or not about garbage).
@@ -109,7 +109,7 @@ into `supporting_files\data\labeling\label_M#.csv` for hand labeling.)
 
 **8. Train and compare.**
 ```powershell
-.\.venv\Scripts\python required_by_instructions\scripts\08_ml.py
+.\.venv\Scripts\python PH_garbage\scripts\08_ml.py
 ```
 
 ## Why the labels and the verification matter
@@ -148,7 +148,7 @@ labels too.
   through unchanged. A few Filipino words that WordNet would mangle, such as
   "mas" becoming "ma", are protected.
 - **The Filipino and Bisaya stopword and slang lists are hand-made** and are in
-  `required_by_instructions/scripts/04_preprocess.py`. Add words you see often.
+  `PH_garbage/scripts/04_preprocess.py`. Add words you see often.
 - **The test set is small (about 200 comments).** F1 differences smaller than
   about 0.03 are noise. `ml_results.txt` also reports 5-fold cross-validation
   for this reason.

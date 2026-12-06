@@ -13,7 +13,7 @@ and English by itself. Google sometimes blocks this address for a while
 (error 429). Progress is saved after every batch, so just run it again later.
 
 How to run:
-    python required_by_instructions/scripts/05_translate.py
+    python PH_garbage/scripts/05_translate.py
 """
 import re
 import sys
@@ -112,7 +112,7 @@ def save_translations(translations):
 def main():
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("required_by_instructions/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
     comments = read_csv(RAW_CSV)
 
     # Load the translations we already have.

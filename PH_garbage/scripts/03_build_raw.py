@@ -12,7 +12,7 @@ What this step does to the comments:
   5. gives every comment an id
 
 How to run:
-    python required_by_instructions/scripts/03_build_raw.py
+    python PH_garbage/scripts/03_build_raw.py
 """
 import re
 import sys

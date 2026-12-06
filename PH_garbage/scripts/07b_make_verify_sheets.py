@@ -12,7 +12,7 @@ Writes supporting_files/data/verification/verify_M1.csv, verify_M2.csv, ...
 with the columns id, text, label (label is blank for us to fill).
 
 How to run:
-    python required_by_instructions/scripts/07b_make_verify_sheets.py
+    python PH_garbage/scripts/07b_make_verify_sheets.py
 """
 import sys
 

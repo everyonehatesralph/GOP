@@ -22,11 +22,11 @@ except Exception:
 # ---------------------------------------------------------------------------
 # Folders
 # ---------------------------------------------------------------------------
-# This file is in  <project>/required_by_instructions/scripts/
+# This file is in  <project>/PH_garbage/scripts/
 # so the project folder is three levels up from this file.
 PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
 
-REQUIRED_DIR = PROJECT_DIR / "required_by_instructions"   # files the instructions ask for
+REQUIRED_DIR = PROJECT_DIR / "PH_garbage"   # files the instructions ask for
 SUPPORT_DIR = PROJECT_DIR / "supporting_files"            # everything else we need
 DATA_DIR = SUPPORT_DIR / "data"
 MANUAL_DIR = DATA_DIR / "manual"                          # the comments we collected

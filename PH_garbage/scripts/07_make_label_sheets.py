@@ -19,7 +19,7 @@ Comments that already have a sheet are not given out again, so it is safe
 to run this again after collecting more comments.
 
 How to run:
-    python required_by_instructions/scripts/07_make_label_sheets.py
+    python PH_garbage/scripts/07_make_label_sheets.py
 """
 import sys
 
@@ -32,7 +32,7 @@ SEED = 42      # a fixed seed gives the same shuffle every time
 def main():
     make_folders()
     if not RAW_CSV.exists():
-        sys.exit("required_by_instructions/raw_comments.csv not found. Run 03_build_raw.py first.")
+        sys.exit("PH_garbage/raw_comments.csv not found. Run 03_build_raw.py first.")
     comments = read_csv(RAW_CSV)[["id", "text"]]
 
     # Find the comments that are already in a sheet.

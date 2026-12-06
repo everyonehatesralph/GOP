@@ -12,15 +12,15 @@ What this script does, in order:
      the main labels and tests every method on our labels
 
 Files it makes:
-  required_by_instructions/ml_results.txt         all the numbers
-  required_by_instructions/confusion_matrix.png   Logistic Regression and Naive Bayes
+  PH_garbage/ml_results.txt         all the numbers
+  PH_garbage/confusion_matrix.png   Logistic Regression and Naive Bayes
   supporting_files/extras/confusion_matrix_lexicons.png
   supporting_files/extras/chart_model_comparison.png
   supporting_files/extras/chart_human_labels.png
   supporting_files/extras/ml_test_predictions.csv   each test comment with every method's guess
 
 How to run:
-    python required_by_instructions/scripts/08_ml.py
+    python PH_garbage/scripts/08_ml.py
 """
 import sys
 
@@ -322,7 +322,7 @@ def main():
     charts.setup()
     make_folders()
     if not CLEAN_CSV.exists():
-        sys.exit("required_by_instructions/cleaned_comments.csv not found. Run 04_preprocess.py first.")
+        sys.exit("PH_garbage/cleaned_comments.csv not found. Run 04_preprocess.py first.")
 
     # ----- 1. Load the comments and their labels ---------------------------
     main_labels, problems = load_labels(LABEL_DIR)
