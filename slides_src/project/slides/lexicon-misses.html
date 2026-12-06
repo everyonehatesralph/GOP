@@ -1,0 +1,11 @@
+<section id="lexicon-misses">
+<p class="eyebrow">Lexicon-based analysis</p>
+<h2>Four ways the lexicons misread our comments</h2>
+<div class="grid2">
+<div class="card"><h3>Sarcasm reads as praise</h3><p class="quote">“Nakaka proud naman... number 1 tayo 🤣”</p><p class="verdict">VADER: +0.98, positive. It mocks the Philippines ranking first in ocean garbage.</p></div>
+<div class="card"><h3>Filipino words score zero</h3><p class="quote">“Nakakalungkot ang mga ginagawa ng mga politiko”</p><p class="verdict">Neutral on the original. Only after translation (“It’s sad what the politicians are doing”) does it turn negative.</p></div>
+<div class="card"><h3>Translation garbles slang</h3><p class="quote">“MABUHAY KAYO!” → “YOU WILL LIVE!”<br>“sus ginoo amang mahabagin” → “Lord, merciful father”</p><p class="verdict">A cheer and a Bisaya cry of exasperation, both lost.</p></div>
+<div class="card"><h3>Emotional words are not a stance</h3><p class="quote">“…the plastic waste produce a lot of dioxins which cause cancer.”</p><p class="verdict">VADER: −0.93, negative. It is a calm, neutral explanation.</p></div>
+</div>
+<aside>These are real comments from our dataset. The pattern: lexicons count emotional words, but people express feelings through irony, local language and context. The last example shows the opposite problem: words like cancer make a neutral, factual comment look angry.</aside>
+</section>

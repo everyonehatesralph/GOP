@@ -1,0 +1,18 @@
+# Secrets: never upload. Each member makes their own .env from .env.example.
+.env
+
+# Python virtual environment and caches (rebuilt with: pip install -r requirements.txt)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Junk and temp files
+*.log
+docs_tmp/
+~$*
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

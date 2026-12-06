@@ -1,0 +1,451 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"><style>
+* { margin: 0 }
+body { font: 32px/1.2 sans-serif; zoom: 0.34; display: grid; grid-template-columns: 1920px 1920px; gap: 60px; background: #888; }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate }
+section[hidden], aside, noscript { display: none !important }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+h3 { font-size: 44px; font-weight: 600 }
+p, li, h1, h2, h3, td, th { overflow-wrap: break-word; text-wrap: pretty }
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0 }
+x-shape, x-icon, x-embed { display: block }
+</style><link rel='stylesheet' href='project/deck.css'></head><body><section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">CS412 Affective Computing · Final project</p>
+<h1>Garbage in the Philippines</h1>
+<p class="subtitle">Sentiment analysis of 1,394 YouTube comments: lexicons vs. machine learning</p>
+<div class="spacer"></div>
+<div class="stripe"><div class="seg-neg" style="flex:53"></div><div class="seg-neu" style="flex:26"></div><div class="seg-pos" style="flex:21"></div></div>
+<div class="cover-meta"><p>[Member 1] · [Member 2] · [Member 3] · [Member 4]</p><p>53% negative · 26% neutral · 21% positive · USTP, December 2026</p></div>
+<aside>Introduce the group and the topic. Our topic is garbage only; flood control belongs to another group. The coloured bar at the bottom is our headline result: of the on-topic comments, 53% are negative, 26% neutral and 21% positive.</aside>
+</section>
+
+<section id="intro">
+<p class="eyebrow">Introduction</p>
+<h2>Why study comments about garbage?</h2>
+<div class="cols">
+<div class="col">
+<h3>The problem</h3>
+<p>Garbage is one of the most visible problems in the Philippines: clogged esteros, illegal dumping, plastic sachets on beaches. A 2021 study ranked the country first for river plastic reaching the ocean.</p>
+<p style="margin-top:28px">People react to it in public, under news videos, in Taglish and Bisaya, and often with sarcasm.</p>
+</div>
+<div class="col">
+<h3>Our questions</h3>
+<div class="qs">
+<div class="q"><p class="qn">1</p><p class="qt">Which method reads these comments best: lexicons or machine learning?</p></div>
+<div class="q"><p class="qn">2</p><p class="qt">Why do the lexicons and the ML models disagree?</p></div>
+<div class="q"><p class="qn">3</p><p class="qt">What is the emotional mix of garbage talk online?</p></div>
+<div class="q"><p class="qn">4</p><p class="qt">What does this teach us about affective computing?</p></div>
+</div>
+</div>
+</div>
+<aside>Garbage is something every Filipino sees daily, and people react strongly to it online. The 2021 study is Meijer et al. in Science Advances (see References). These four questions are the four the project brief asks us to answer; the comparison section answers each one.</aside>
+</section>
+
+<section id="pipeline">
+<p class="eyebrow">Introduction</p>
+<h2>Five steps from raw comments to a verdict</h2>
+<div class="steps">
+<div class="step"><p class="sk">01</p><h3>Collect</h3><p class="sd">Public comments through the YouTube Data API</p><p class="sn">1,394 comments</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">02</p><h3>Preprocess</h3><p class="sd">Clean, tokenize, remove stopwords, lemmatize</p><p class="sn">Taglish-aware</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">03</p><h3>Lexicons</h3><p class="sd">VADER, TextBlob and AFINN on original and English text</p><p class="sn">6 scorings</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">04</p><h3>Machine learning</h3><p class="sd">TF-IDF features with Logistic Regression and Naive Bayes</p><p class="sn">2 models</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">05</p><h3>Compare</h3><p class="sd">Every method graded on the same held-out comments</p><p class="sn">222 test comments</p></div>
+</div>
+<p class="source">Code: Python 3.12 with NLTK, vaderSentiment, TextBlob, AFINN, scikit-learn and matplotlib.</p>
+<aside>This is the whole project on one slide. Each later section covers one of these steps. The key design choice is step 5: every method, lexicon or ML, is graded on exactly the same 222 comments that no model saw during training, so the comparison is fair.</aside>
+</section>
+
+<section id="dataset">
+<p class="eyebrow">Dataset and collection</p>
+<h2>1,394 public comments from 16 YouTube videos</h2>
+<div class="stats">
+<div class="stat"><p class="big">1,394</p><p class="lbl">comments kept after cleaning</p></div>
+<div class="stat"><p class="big">16</p><p class="lbl">news and explainer videos</p></div>
+<div class="stat"><p class="big">4</p><p class="lbl">members, 4 videos each</p></div>
+<div class="stat"><p class="big">3</p><p class="lbl">languages: Tagalog, Bisaya, English</p></div>
+</div>
+<div class="cols" style="margin-top:56px">
+<div class="col">
+<h3>Comments per member</h3>
+<div class="bars">
+<div class="bar-row"><p class="bl">M1</p><div class="bf" style="width:590px"></div><p class="bv">362</p></div>
+<div class="bar-row"><p class="bl">M2</p><div class="bf" style="width:545px"></div><p class="bv">334</p></div>
+<div class="bar-row"><p class="bl">M3</p><div class="bf" style="width:538px"></div><p class="bv">330</p></div>
+<div class="bar-row"><p class="bl">M4</p><div class="bf" style="width:600px"></div><p class="bv">368</p></div>
+</div>
+</div>
+<div class="col">
+<h3>How we got them</h3>
+<ul class="small">
+<li>Official YouTube Data API v3, read-only</li>
+<li>1,464 collected; duplicates, empty and over-500-character comments removed</li>
+<li>Comment dates span 2017 to 2026</li>
+</ul>
+</div>
+</div>
+<aside>Every member collected from four videos, so the work was shared evenly: 330 to 368 comments each. We used only YouTube because its official API gives read access to public comments; Facebook and TikTok would have needed scraping, which the brief does not allow without permission. We dropped comments over 500 characters because long comments tend to be personal stories.</aside>
+</section>
+
+<section id="sources">
+<p class="eyebrow">Dataset and collection</p>
+<h2>Sources: 16 public videos, 4 per member</h2>
+<div class="tables2">
+<table>
+<tr class="head"><th style="width:9%">By</th><th style="width:55%">Video · channel</th><th style="width:36%">Link</th></tr>
+<tr><td>M1</td><td>Cleanup ‘publicity’ · ABS-CBN</td><td>youtu.be/pIkxVmnwe_c</td></tr>
+<tr><td>M1</td><td>Manila Bay garbage · GMA</td><td>youtu.be/AEzSqRi6jYs</td></tr>
+<tr><td>M1</td><td>PH #1 ocean garbage · ABS-CBN</td><td>youtu.be/FnOC081b6zs</td></tr>
+<tr><td>M1</td><td>NCAP dumping arrests · UNTV</td><td>youtu.be/yxWyopOdo3c</td></tr>
+<tr><td>M2</td><td>Bayawan, cleanest city · FEATR</td><td>youtu.be/Do_muFf0gmA</td></tr>
+<tr><td>M2</td><td>Reporter’s Notebook · GMA</td><td>youtu.be/6QFP7ROOkB4</td></tr>
+<tr><td>M2</td><td>The plastic problem · FEATR</td><td>youtu.be/OdHY9s5Pi7g</td></tr>
+<tr><td>M2</td><td>Mid-road dumping · KalsadaTv</td><td>youtu.be/Uf6hul2Hhdg</td></tr>
+</table>
+<table>
+<tr class="head"><th style="width:9%">By</th><th style="width:55%">Video · channel</th><th style="width:36%">Link</th></tr>
+<tr><td>M3</td><td>Sachet culture · DW News</td><td>youtu.be/pSUBRHLRaDw</td></tr>
+<tr><td>M3</td><td>Republika ng Plastik · GMA</td><td>youtu.be/I6wASalkhqQ</td></tr>
+<tr><td>M3</td><td>Crisis or not? · ANC</td><td>youtu.be/wjGBN2ZbdJE</td></tr>
+<tr><td>M3</td><td>CCTV dumping · TV5</td><td>youtu.be/MQvS1L-9iqg</td></tr>
+<tr><td>M4</td><td>Baclaran garbage · GMA</td><td>youtu.be/_RcawiNYiR8</td></tr>
+<tr><td>M4</td><td>PH top ocean plastic · Rubeauti</td><td>youtu.be/IQy9gElUcLw</td></tr>
+<tr><td>M4</td><td>Trash everywhere · With Dee</td><td>youtu.be/k4eglnhfWCk</td></tr>
+<tr><td>M4</td><td>Waste-to-energy · GMA</td><td>youtu.be/2MLsUs21oOs</td></tr>
+</table>
+</div>
+<p class="source">Mostly public news channels (ABS-CBN, GMA, TV5, ANC, UNTV, DW). Full titles and links are on the References slide.</p>
+<aside>We chose public news and explainer videos about garbage only, and skipped any that were mainly about flood control, since that is another group's topic. Each link opens the video whose public comment section we collected.</aside>
+</section>
+
+<section id="ethics">
+<p class="eyebrow">Dataset and collection</p>
+<h2>How we followed the ethics rules</h2>
+<table>
+<tr class="head"><th style="width:32%">Rule in the brief</th><th style="width:68%">What we did</th></tr>
+<tr><td>Public data only</td><td>The official API reads public videos only. No logins, no private groups.</td></tr>
+<tr><td>No names or identifiers</td><td>Names, channels and photos are dropped at collection. @mentions become @user, links become [link], emails and phone numbers are deleted.</td></tr>
+<tr><td>Store only text, time and reactions</td><td>Each row keeps an id, the video link, timestamp, likes, the member who collected it, and the text.</td></tr>
+<tr><td>No engagement</td><td>Read-only: we posted, liked and replied to nothing.</td></tr>
+<tr><td>Care with sensitive topics</td><td>Comments over 500 characters, which are often personal stories, were dropped.</td></tr>
+<tr><td>Allowed collection methods</td><td>Official API within its daily quota. No scraping.</td></tr>
+</table>
+<aside>Privacy is handled in code, not by hand: the scrub runs on every comment before anything is saved to disk, so no username ever reaches our files. The comment ids are a hash of the text, not YouTube's ids.</aside>
+</section>
+
+<section id="preprocessing">
+<p class="eyebrow">Preprocessing</p>
+<h2>Four cleaning steps, shown on two real comments</h2>
+<table>
+<tr class="head"><th style="width:20%">Step</th><th style="width:46%">English comment</th><th style="width:34%">Taglish comment</th></tr>
+<tr><td>Original</td><td>A big round of applause for the people who keep voting for politicians like this.</td><td>Grabe ka ,mayor 😫😫😫😫</td></tr>
+<tr><td>1 Normalize</td><td>a big round of applause for the people who keep voting for politicians like this.</td><td>grabe ka ,mayor tired_face ×4</td></tr>
+<tr><td>2 Tokenize</td><td>big · round · of · applause · for · the · people · who · keep · voting · for · politicians · like · this</td><td>grabe · ka · mayor · tired_face ×4</td></tr>
+<tr><td>3 Stopwords out</td><td>big · round · applause · people · keep · voting · politicians · like</td><td>grabe · mayor · tired_face ×4</td></tr>
+<tr><td>4 Lemmatize</td><td>big · round · applause · people · keep · vote · politician · like</td><td>grabe · mayor · tired_face ×4</td></tr>
+</table>
+<p class="source">Saved in cleaned_comments.csv, one column per step. Average comment after cleaning: 11.8 tokens.</p>
+<aside>Normalizing lowercases the text and turns each emoji into a word, so 😫 becomes tired_face. Tokenizing splits the words and drops punctuation. Stopword removal takes out words like the, of, ka and ang. Lemmatizing reduces words to their base form: voting becomes vote. Note that the first comment is sarcastic; no cleaning step can catch that, which matters later.</aside>
+</section>
+
+<section id="preprocessing-notes">
+<p class="eyebrow">Preprocessing</p>
+<h2>Making the cleaning work for Taglish</h2>
+<div class="grid2">
+<div class="card"><h3>Three stopword lists</h3><p class="ct">English (NLTK) plus our own Filipino and Bisaya lists. Negations such as hindi, wala, dili and not are kept, because they flip sentiment.</p></div>
+<div class="card"><h3>Emoji become words</h3><p class="ct">😫 becomes tired_face and 😂 becomes face_with_tears_of_joy, so the models can learn from them. Text-speak like “tlga” and “wla” is expanded to talaga and wala.</p></div>
+<div class="card"><h3>Protected Filipino words</h3><p class="ct">WordNet only knows English: it turned “mas” into “ma” and “batas” into “bata”. We protect 18 such words. It still turns “ate” (older sister) into “eat”.</p></div>
+<div class="card"><h3>English copy for the lexicons</h3><p class="ct">Every comment was also machine-translated to English with Google Translate, because the three lexicons know English words only. The ML models use the original text.</p></div>
+</div>
+<aside>Off-the-shelf NLP tools assume English. Most of our comments mix Tagalog, Bisaya and English, so we adapted each step. The “ate” to “eat” case shows the limit: an English lemmatizer cannot know a Filipino word that happens to look like an English one.</aside>
+</section>
+
+<section id="lexicon-method">
+<p class="eyebrow">Lexicon-based analysis</p>
+<h2>Three lexicons, two versions of each comment</h2>
+<table>
+<tr class="head"><th style="width:18%">Lexicon</th><th style="width:50%">How it scores a comment</th><th style="width:32%">Label rule</th></tr>
+<tr><td>VADER</td><td>Rule-based and built for social media: word valence plus capitals, “!!!”, negation and emoji</td><td>compound ≥ 0.05 positive, ≤ −0.05 negative</td></tr>
+<tr><td>TextBlob</td><td>Averages the polarity of the words it knows, mostly adjectives</td><td>polarity &gt; 0 positive, &lt; 0 negative</td></tr>
+<tr><td>AFINN</td><td>Adds up word scores from −5 to +5</td><td>sum &gt; 0 positive, &lt; 0 negative</td></tr>
+<tr><td>Majority vote</td><td>The label at least two of the three agree on</td><td>all three differ: neutral</td></tr>
+</table>
+<div class="cols" style="margin-top:48px">
+<div class="col card"><h3>Original text</h3><p class="ct">The comment as written, mostly Taglish. Shows what the lexicons do out of the box.</p></div>
+<div class="col card"><h3>English translation</h3><p class="ct">The same comment through Google Translate. Gives the lexicons words they know.</p></div>
+</div>
+<p class="source">Output: lexicon_results.csv (scores and labels for all 1,394 comments), lexicon_summary.txt</p>
+<aside>Lexicons need no training: they look words up in a dictionary of scores. That makes them fast and cheap, but they only know English. So we ran each lexicon twice, on the original comment and on its English translation, to measure how much the language barrier costs.</aside>
+</section>
+
+<section id="lexicon-results">
+<p class="eyebrow">Lexicon-based analysis</p>
+<h2>Translation halves the “neutral” share: VADER drops from 44% to 23%</h2>
+<div class="legend">
+<div class="lg"><div class="sw sw-neg"></div><p class="lt">negative</p></div>
+<div class="lg"><div class="sw sw-neu"></div><p class="lt">neutral</p></div>
+<div class="lg"><div class="sw sw-pos"></div><p class="lt">positive</p></div>
+</div>
+<div class="srows">
+<div class="srow"><p class="sl">VADER · original</p><div class="sbar"><div class="s-neg" style="flex:20.9"><p class="sv">21%</p></div><div class="s-neu" style="flex:44.2"><p class="sv">44%</p></div><div class="s-pos" style="flex:34.9"><p class="sv">35%</p></div></div></div>
+<div class="srow"><p class="sl sl-strong">VADER · English</p><div class="sbar"><div class="s-neg" style="flex:31.3"><p class="sv">31%</p></div><div class="s-neu" style="flex:23.2"><p class="sv">23%</p></div><div class="s-pos" style="flex:45.4"><p class="sv">45%</p></div></div></div>
+<div class="sgap"></div>
+<div class="srow"><p class="sl">TextBlob · original</p><div class="sbar"><div class="s-neg" style="flex:12.8"><p class="sv">13%</p></div><div class="s-neu" style="flex:58.2"><p class="sv">58%</p></div><div class="s-pos" style="flex:29.1"><p class="sv">29%</p></div></div></div>
+<div class="srow"><p class="sl sl-strong">TextBlob · English</p><div class="sbar"><div class="s-neg" style="flex:20.2"><p class="sv">20%</p></div><div class="s-neu" style="flex:34.9"><p class="sv">35%</p></div><div class="s-pos" style="flex:44.9"><p class="sv">45%</p></div></div></div>
+<div class="sgap"></div>
+<div class="srow"><p class="sl">AFINN · original</p><div class="sbar"><div class="s-neg" style="flex:17.4"><p class="sv">17%</p></div><div class="s-neu" style="flex:55.0"><p class="sv">55%</p></div><div class="s-pos" style="flex:27.5"><p class="sv">28%</p></div></div></div>
+<div class="srow"><p class="sl sl-strong">AFINN · English</p><div class="sbar"><div class="s-neg" style="flex:33.2"><p class="sv">33%</p></div><div class="s-neu" style="flex:28.8"><p class="sv">29%</p></div><div class="s-pos" style="flex:38.0"><p class="sv">38%</p></div></div></div>
+</div>
+<p class="source">All 1,394 comments. The label stays the same after translation for 69–74% of comments; the lexicons agree with each other on 57–79%.</p>
+<aside>On the original Taglish text, most Filipino words are unknown to the lexicons, so they score zero and the comment lands on neutral. After translation the lexicons find words they know, and the neutral share falls by about half. Notice that the English versions lean positive, 38 to 45 percent. Keep that in mind: the comparison section shows that this positive lean is wrong.</aside>
+</section>
+
+<section id="lexicon-misses">
+<p class="eyebrow">Lexicon-based analysis</p>
+<h2>Four ways the lexicons misread our comments</h2>
+<div class="grid2">
+<div class="card"><h3>Sarcasm reads as praise</h3><p class="quote">“Nakaka proud naman... number 1 tayo 🤣”</p><p class="verdict">VADER: +0.98, positive. It mocks the Philippines ranking first in ocean garbage.</p></div>
+<div class="card"><h3>Filipino words score zero</h3><p class="quote">“Nakakalungkot ang mga ginagawa ng mga politiko”</p><p class="verdict">Neutral on the original. Only after translation (“It’s sad what the politicians are doing”) does it turn negative.</p></div>
+<div class="card"><h3>Translation garbles slang</h3><p class="quote">“MABUHAY KAYO!” → “YOU WILL LIVE!”<br>“sus ginoo amang mahabagin” → “Lord, merciful father”</p><p class="verdict">A cheer and a Bisaya cry of exasperation, both lost.</p></div>
+<div class="card"><h3>Emotional words are not a stance</h3><p class="quote">“…the plastic waste produce a lot of dioxins which cause cancer.”</p><p class="verdict">VADER: −0.93, negative. It is a calm, neutral explanation.</p></div>
+</div>
+<aside>These are real comments from our dataset. The pattern: lexicons count emotional words, but people express feelings through irony, local language and context. The last example shows the opposite problem: words like cancer make a neutral, factual comment look angry.</aside>
+</section>
+
+<section id="labels">
+<p class="eyebrow">ML-based analysis</p>
+<h2>Reference labels: AI-assisted, checked by the group</h2>
+<div class="stats">
+<div class="stat stat-neg"><p class="mid">690</p><p class="lbl">negative (53%)</p></div>
+<div class="stat stat-neu"><p class="mid">335</p><p class="lbl">neutral (26%)</p></div>
+<div class="stat stat-pos"><p class="mid">273</p><p class="lbl">positive (21%)</p></div>
+<div class="stat"><p class="mid">96</p><p class="lbl">skipped: off-topic or spam</p></div>
+</div>
+<div class="cols" style="margin-top:48px">
+<div class="col">
+<ol class="small">
+<li>Claude labeled all 1,394 comments with our written rubric: pos, neg, neu or skip, with 8 rules for hard cases (sarcasm counts as negative).</li>
+<li>It worked in 4 batches; we then corrected 5 labels for consistency.</li>
+<li>200 random comments were held out. Each member labels 50 of them blind, without seeing the AI label.</li>
+</ol>
+</div>
+<div class="col">
+<div class="note"><p><b>Disclosure.</b> The labels used to train and test the models were produced with AI assistance. Human–AI agreement on the 200 blind-labeled comments: [__%], Cohen’s kappa [__].</p></div>
+</div>
+</div>
+<aside>The ML models need correct answers to learn from. Labeling 1,394 comments by hand was not feasible in our time, so we used AI-assisted labeling with a written rubric, and we check it: each member labels 50 comments without seeing the AI’s answer, and we report how often we agree. Fill in the agreement and kappa from ml_results.txt after re-running step 8. Kappa above about 0.6 is usually called substantial agreement.</aside>
+</section>
+
+<section id="ml-setup">
+<p class="eyebrow">ML-based analysis</p>
+<h2>TF-IDF features, two classifiers, one fair test</h2>
+<table class="kv">
+<tr class="head"><th style="width:24%">Part</th><th style="width:76%">Setting</th></tr>
+<tr><td>Input</td><td>The cleaned original comment (no translation), so the model learns Taglish words directly</td></tr>
+<tr><td>Features</td><td>TF-IDF on single words and word pairs, kept if they appear in at least 2 comments: 1,783 terms</td></tr>
+<tr><td>Data</td><td>1,394 comments − 200 held out for verification − 85 skipped = 1,109 labeled comments</td></tr>
+<tr><td>Split</td><td>80/20, keeping the label mix: 887 to train, 222 to test (random seed 42)</td></tr>
+<tr><td>Models</td><td>Logistic Regression with balanced class weights; Multinomial Naive Bayes</td></tr>
+<tr><td>Check</td><td>5-fold cross-validation on macro F1, to make sure one lucky split is not the story</td></tr>
+</table>
+<aside>TF-IDF turns each comment into numbers: a word gets a high weight when it is frequent in that comment but rare across all comments. Balanced class weights stop Logistic Regression from simply favouring the biggest class, negative. The 222 test comments are never seen during training, and the lexicons are graded on the same 222.</aside>
+</section>
+
+<section id="ml-results">
+<p class="eyebrow">ML-based analysis</p>
+<h2>Logistic Regression wins: macro F1 0.72 vs 0.63</h2>
+<div class="cols">
+<div class="col" style="flex:1.15">
+<table>
+<tr class="head"><th style="width:46%">On 222 test comments</th><th style="width:27%">Log. Regression</th><th style="width:27%">Naive Bayes</th></tr>
+<tr><td>Accuracy</td><td>0.725</td><td>0.698</td></tr>
+<tr><td>Macro precision</td><td>0.721</td><td>0.756</td></tr>
+<tr><td>Macro recall</td><td>0.725</td><td>0.607</td></tr>
+<tr><td>Macro F1</td><td>0.720</td><td>0.634</td></tr>
+<tr><td>5-fold CV macro F1</td><td>0.70 ± 0.03</td><td>0.65 ± 0.04</td></tr>
+<tr><td>Neutral recall</td><td>0.71</td><td>0.29</td></tr>
+</table>
+<p class="small" style="margin-top:28px">Naive Bayes leans toward the biggest class: it called 40 of 58 neutral comments negative.</p>
+</div>
+<div class="col">
+<p class="axis-note" style="margin-bottom:12px">Logistic Regression confusion matrix (rows = true label)</p>
+<div class="cm">
+<div class="cm-row"><p class="cm-lab"></p><p class="cm-head">neg</p><p class="cm-head">neu</p><p class="cm-head">pos</p></div>
+<div class="cm-row"><p class="cm-lab">negative</p><div class="cm-cell cm-hi"><p class="cn">86</p><p class="cp">73%</p></div><div class="cm-cell cm-mid"><p class="cn">26</p><p class="cp">22%</p></div><div class="cm-cell cm-min"><p class="cn">6</p><p class="cp">5%</p></div></div>
+<div class="cm-row"><p class="cm-lab">neutral</p><div class="cm-cell cm-mid"><p class="cn">14</p><p class="cp">24%</p></div><div class="cm-cell cm-hi"><p class="cn">41</p><p class="cp">71%</p></div><div class="cm-cell cm-min"><p class="cn">3</p><p class="cp">5%</p></div></div>
+<div class="cm-row"><p class="cm-lab">positive</p><div class="cm-cell cm-lo"><p class="cn">7</p><p class="cp">15%</p></div><div class="cm-cell cm-lo"><p class="cn">5</p><p class="cp">11%</p></div><div class="cm-cell cm-hi"><p class="cn">34</p><p class="cp">74%</p></div></div>
+</div>
+<p class="axis-note" style="margin-top:12px">Columns = predicted. Percent = share of the row.</p>
+</div>
+</div>
+<p class="source">Full report: ml_results.txt · images: confusion_matrix.png</p>
+<aside>Macro scores average the three classes equally, so a model cannot win by guessing negative every time. Logistic Regression gets 71 to 74 percent of every class right. Its main confusion is negative versus neutral: 26 negative comments were read as neutral, mostly calm complaints. Naive Bayes has the higher precision but misses most neutral comments. Cross-validation gives the same ranking, so this is not one lucky split.</aside>
+</section>
+
+<section id="ml-features">
+<p class="eyebrow">ML-based analysis</p>
+<h2>What Logistic Regression learned to listen for</h2>
+<div class="wcols">
+<div class="wcol wcol-neg"><h3>Negative</h3><div class="pills"><p class="pill">walang (none)</p><p class="pill">nakakahiya (shameful)</p><p class="pill">puro (nothing but)</p><p class="pill">tao (people)</p><p class="pill">politician</p><p class="pill">erap</p><p class="pill">gma</p><p class="pill">ilog (river)</p><p class="pill">haha</p><p class="pill">😂</p><p class="pill">😢</p></div></div>
+<div class="wcol"><h3>Neutral</h3><div class="pills"><p class="pill">dapat (should)</p><p class="pill">sachet</p><p class="pill">plastic</p><p class="pill">facility</p><p class="pill">need</p><p class="pill">buy</p><p class="pill">Singapore</p><p class="pill">Japan</p><p class="pill">India</p><p class="pill">Sweden</p></div></div>
+<div class="wcol wcol-pos"><h3>Positive</h3><div class="pills"><p class="pill">thank</p><p class="pill">hope</p><p class="pill">salute</p><p class="pill">love</p><p class="pill">nice</p><p class="pill">great</p><p class="pill">❤️</p><p class="pill">Bayawan</p><p class="pill">city</p><p class="pill">everyone</p></div></div>
+</div>
+<div class="note" style="margin-top:56px"><p>No general lexicon knows these cues. The laughing emoji 😂 signals <b>negative</b> here, because commenters laugh <i>at</i> officials. A lexicon counts it as joy.</p></div>
+<aside>These are the words with the strongest weights toward each label. Negative comments blame a lack of discipline (walang disiplina) and feel shame (nakakahiya); they name politicians and the news outlet. Neutral comments suggest fixes (dapat, facility) and compare with other countries. Positive comments thank creators and praise Bayawan City.</aside>
+</section>
+
+<section id="comparison">
+<p class="eyebrow">Comparison and discussion</p>
+<h2>ML beats every lexicon: 0.72 F1 vs at most 0.51</h2>
+<div class="legend">
+<div class="lg"><div class="sw hb-ml"></div><p class="lt">machine learning</p></div>
+<div class="lg"><div class="sw hb-en"></div><p class="lt">lexicon on English translation</p></div>
+<div class="lg"><div class="sw hb-orig"></div><p class="lt">lexicon on original text</p></div>
+</div>
+<div class="hbars">
+<div class="hrow"><p class="hl">Logistic Regression</p><div class="hb hb-ml" style="width:864px"></div><p class="hv">0.72</p></div>
+<div class="hrow"><p class="hl">Naive Bayes</p><div class="hb hb-ml" style="width:761px"></div><p class="hv">0.63</p></div>
+<div class="hrow"><p class="hl">AFINN · English</p><div class="hb hb-en" style="width:616px"></div><p class="hv">0.51</p></div>
+<div class="hrow"><p class="hl">Majority vote · English</p><div class="hb hb-en" style="width:606px"></div><p class="hv">0.51</p></div>
+<div class="hrow"><p class="hl">VADER · English</p><div class="hb hb-en" style="width:595px"></div><p class="hv">0.50</p></div>
+<div class="hrow"><p class="hl">AFINN · original</p><div class="hb hb-orig" style="width:509px"></div><p class="hv">0.42</p></div>
+<div class="hrow"><p class="hl">TextBlob · English</p><div class="hb hb-en" style="width:496px"></div><p class="hv">0.41</p></div>
+<div class="hrow"><p class="hl">VADER · original</p><div class="hb hb-orig" style="width:486px"></div><p class="hv">0.41</p></div>
+<div class="hrow"><p class="hl">Majority vote · original</p><div class="hb hb-orig" style="width:482px"></div><p class="hv">0.40</p></div>
+<div class="hrow"><p class="hl">TextBlob · original</p><div class="hb hb-orig" style="width:431px"></div><p class="hv">0.36</p></div>
+</div>
+<p class="source">Macro F1 on the same 222 test comments. Gaps under about 0.03 are noise.</p>
+<aside>This answers question 1: Logistic Regression performed best. All ten methods were graded on the same 222 comments. Translating to English helps every lexicon, by 0.05 to 0.10 F1, but even the best lexicon stays far below both ML models. AFINN, VADER and the majority vote on English are effectively tied.</aside>
+</section>
+
+<section id="why-differ">
+<p class="eyebrow">Comparison and discussion</p>
+<h2>Why the lexicons and ML disagree</h2>
+<div class="qs">
+<div class="q"><p class="qn">1</p><p class="qt"><b>Language.</b> The lexicons know English only, so Filipino words score zero: 54% of comments come out neutral on the original text.</p></div>
+<div class="q"><p class="qn">2</p><p class="qt"><b>Translation.</b> Google Translate loses slang and Bisaya: “MABUHAY KAYO!” became “YOU WILL LIVE!”.</p></div>
+<div class="q"><p class="qn">3</p><p class="qt"><b>Sarcasm.</b> Irony uses positive words to say negative things, and lexicons take the words at face value.</p></div>
+<div class="q"><p class="qn">4</p><p class="qt"><b>Words, not stance.</b> A lexicon counts emotional words. A calm fact about cancer looks angry; polite criticism looks happy.</p></div>
+<div class="q"><p class="qn">5</p><p class="qt"><b>Domain cues.</b> ML learns local signals (walang, nakakahiya, 😂) from 887 labeled examples of this exact topic.</p></div>
+</div>
+<p class="source">The trade-off: ML needs labeled data; a lexicon needs none.</p>
+<aside>This answers question 2. The lexicons and ML differ because they work differently: a lexicon adds up the dictionary feelings of individual English words, while the ML model learns which words go with which label in our own comments. The 54 percent figure is the majority vote on the 1,298 on-topic comments.</aside>
+</section>
+
+<section id="distribution">
+<p class="eyebrow">Comparison and discussion</p>
+<h2>Comments are 53% negative, but lexicons call up to 46% positive</h2>
+<div class="legend">
+<div class="lg"><div class="sw sw-neg"></div><p class="lt">negative</p></div>
+<div class="lg"><div class="sw sw-neu"></div><p class="lt">neutral</p></div>
+<div class="lg"><div class="sw sw-pos"></div><p class="lt">positive</p></div>
+</div>
+<div class="srows">
+<div class="srow"><p class="sl sl-strong">Reference labels</p><div class="sbar"><div class="s-neg" style="flex:53.2"><p class="sv">53%</p></div><div class="s-neu" style="flex:25.8"><p class="sv">26%</p></div><div class="s-pos" style="flex:21.0"><p class="sv">21%</p></div></div></div>
+<div class="sgap"></div>
+<div class="srow"><p class="sl">Majority vote · English</p><div class="sbar"><div class="s-neg" style="flex:29.3"><p class="sv">29%</p></div><div class="s-neu" style="flex:28.0"><p class="sv">28%</p></div><div class="s-pos" style="flex:42.7"><p class="sv">43%</p></div></div></div>
+<div class="srow"><p class="sl">VADER · English</p><div class="sbar"><div class="s-neg" style="flex:32.7"><p class="sv">33%</p></div><div class="s-neu" style="flex:21.7"><p class="sv">22%</p></div><div class="s-pos" style="flex:45.5"><p class="sv">46%</p></div></div></div>
+<div class="srow"><p class="sl">TextBlob · English</p><div class="sbar"><div class="s-neg" style="flex:21.0"><p class="sv">21%</p></div><div class="s-neu" style="flex:32.9"><p class="sv">33%</p></div><div class="s-pos" style="flex:46.1"><p class="sv">46%</p></div></div></div>
+<div class="srow"><p class="sl">AFINN · English</p><div class="sbar"><div class="s-neg" style="flex:34.4"><p class="sv">34%</p></div><div class="s-neu" style="flex:26.6"><p class="sv">27%</p></div><div class="s-pos" style="flex:39.1"><p class="sv">39%</p></div></div></div>
+<div class="srow"><p class="sl">Majority vote · original</p><div class="sbar"><div class="s-neg" style="flex:15.4"><p class="sv">15%</p></div><div class="s-neu" style="flex:54.1"><p class="sv">54%</p></div><div class="s-pos" style="flex:30.5"><p class="sv">31%</p></div></div></div>
+</div>
+<p class="source">The same 1,298 on-topic comments (96 skipped as off-topic or spam).</p>
+<aside>This answers question 3, the emotional distribution of our domain. By the reference labels, garbage talk is mostly negative: 53 percent. Every lexicon on English turns the picture upside down and puts positive first. On the original text they pile into neutral instead. Neither view shows the real negative majority.</aside>
+</section>
+
+<section id="by-video" class="compact">
+<p class="eyebrow">Comparison and discussion</p>
+<h2>Dumping news draws anger; solutions draw praise</h2>
+<div class="legend">
+<div class="lg"><div class="sw sw-neg"></div><p class="lt">negative</p></div>
+<div class="lg"><div class="sw sw-neu"></div><p class="lt">neutral</p></div>
+<div class="lg"><div class="sw sw-pos"></div><p class="lt">positive</p></div>
+</div>
+<div class="srows">
+<div class="srow"><p class="sl">PH #1 ocean garbage</p><div class="sbar"><div class="s-neg" style="flex:82.2"><p class="sv">82%</p></div><div class="s-neu" style="flex:11.1"><p class="sv">11%</p></div><div class="s-pos" style="flex:6.7"></div></div></div>
+<div class="srow"><p class="sl">Baclaran garbage</p><div class="sbar"><div class="s-neg" style="flex:82.1"><p class="sv">82%</p></div><div class="s-neu" style="flex:13.7"><p class="sv">14%</p></div><div class="s-pos" style="flex:4.2"></div></div></div>
+<div class="srow"><p class="sl">Manila Bay garbage</p><div class="sbar"><div class="s-neg" style="flex:79.2"><p class="sv">79%</p></div><div class="s-neu" style="flex:16.9"><p class="sv">17%</p></div><div class="s-pos" style="flex:3.9"></div></div></div>
+<div class="srow"><p class="sl">Cleanup ‘publicity’</p><div class="sbar"><div class="s-neg" style="flex:72.7"><p class="sv">73%</p></div><div class="s-neu" style="flex:6.8"></div><div class="s-pos" style="flex:20.5"><p class="sv">20%</p></div></div></div>
+<div class="sgap"></div>
+<div class="srow"><p class="sl">Sachet culture (DW)</p><div class="sbar"><div class="s-neg" style="flex:33.7"><p class="sv">34%</p></div><div class="s-neu" style="flex:61.2"><p class="sv">61%</p></div><div class="s-pos" style="flex:5.1"></div></div></div>
+<div class="srow"><p class="sl">PH top ocean plastic</p><div class="sbar"><div class="s-neg" style="flex:30.8"><p class="sv">31%</p></div><div class="s-neu" style="flex:43.6"><p class="sv">44%</p></div><div class="s-pos" style="flex:25.6"><p class="sv">26%</p></div></div></div>
+<div class="sgap"></div>
+<div class="srow"><p class="sl">The plastic problem</p><div class="sbar"><div class="s-neg" style="flex:8.0"><p class="sv">8%</p></div><div class="s-neu" style="flex:11.5"><p class="sv">11%</p></div><div class="s-pos" style="flex:80.5"><p class="sv">80%</p></div></div></div>
+<div class="srow"><p class="sl">Bayawan, cleanest city</p><div class="sbar"><div class="s-neg" style="flex:2.2"></div><div class="s-pos" style="flex:97.8"><p class="sv">98%</p></div></div></div>
+</div>
+<p class="source">8 of the 16 videos, by reference labels. All 16 are in the written comparative analysis.</p>
+<aside>Sentiment depends on the story. News of dumping and of the country’s ocean-plastic ranking draws blame and shame. Explainers such as DW’s on sachet culture draw neutral suggestions and comparisons. The most positive videos show something working: Bayawan City’s waste program, and a plastic explainer whose comments mostly thank the creator.</aside>
+</section>
+
+<section id="statement" class="accent" data-transition="fade">
+<div class="spacer"></div>
+<p class="eyebrow">The answer in one line</p>
+<h1>Garbage talk is mostly negative, and only a model trained on local comments sees it.</h1>
+<p class="kicker">Logistic Regression 0.72 F1 · best lexicon 0.51 · 53% of comments negative</p>
+<div class="spacer"></div>
+<aside>Pause here. This is the main finding of the project: the English lexicons would have told us Filipinos feel mostly positive about garbage, which is wrong. The model trained on our own labeled comments gets it right.</aside>
+</section>
+
+<section id="affective">
+<p class="eyebrow">Conclusion and affective computing</p>
+<h2>What this teaches affective computing</h2>
+<p style="margin-bottom:40px">Affective computing builds systems that recognize and respond to human emotion (Picard, 1997). Our project is its text branch.</p>
+<div class="steps">
+<div class="step"><h3>Culture shapes how feeling is written</h3><p class="sd">Filipinos code-switch and show shame (hiya) and blame through irony and laughter. English word lists misread about half of it.</p></div>
+<div class="arrow"></div>
+<div class="step"><h3>Context decides meaning</h3><p class="sd">“Proud to be Filipino” is pride on one video and mockery under a report on ocean garbage.</p></div>
+<div class="arrow"></div>
+<div class="step"><h3>Valence is a coarse view</h3><p class="sd">Positive, negative and neutral lump together anger, shame, disgust and hopelessness. Finer emotion labels would say more.</p></div>
+</div>
+<div class="note" style="margin-top:40px"><p><b>In practice:</b> an LGU or DENR could track public feeling about waste programs from public comments, such as praise for Bayawan and ridicule of cleanup stunts, using only public, anonymized text.</p></div>
+<aside>This answers question 4. An emotion-recognition system has to be built for the people it reads. Our results show that a system trained on local, labeled data recognizes Filipino feeling far better than general-purpose English tools.</aside>
+</section>
+
+<section id="conclusion" class="dark">
+<p class="eyebrow">Conclusion</p>
+<h2>What we found, and what limits it</h2>
+<div class="cols">
+<div class="col">
+<h3>Conclusions</h3>
+<ol class="small">
+<li>Logistic Regression read the comments best: macro F1 0.72, against 0.63 for Naive Bayes and at most 0.51 for any lexicon.</li>
+<li>Translation helps the lexicons by 0.05 to 0.10 F1, but cannot fix sarcasm or stance.</li>
+<li>Garbage talk is 53% negative: blame, shame and distrust of officials. Praise goes to solutions that work.</li>
+<li>For Filipino text, emotion recognition must learn from local data.</li>
+</ol>
+</div>
+<div class="col">
+<h3>Limitations</h3>
+<ul class="small">
+<li>Labels are AI-assisted; human agreement on 200 blind-labeled comments: [__%], kappa [__].</li>
+<li>16 YouTube videos only: not a sample of all Filipinos.</li>
+<li>222 test comments: F1 gaps under 0.03 are noise.</li>
+<li>Three classes capture valence, not specific emotions.</li>
+</ul>
+</div>
+</div>
+<aside>Summarize the four answers, then be honest about the limits. Fill in the agreement and kappa once the verification sheets are labeled and step 8 is re-run.</aside>
+</section>
+
+<section id="references">
+<p class="eyebrow">References</p>
+<h2>References</h2>
+<ul class="refs">
+<li>Bird, S., Klein, E., &amp; Loper, E. (2009). <i>Natural Language Processing with Python</i>. O’Reilly Media.</li>
+<li>Hutto, C. J., &amp; Gilbert, E. (2014). VADER: A parsimonious rule-based model for sentiment analysis of social media text. <i>Proceedings of ICWSM-14</i>.</li>
+<li>Loria, S. <i>TextBlob: Simplified text processing</i>. textblob.readthedocs.io</li>
+<li>Meijer, L. J. J., van Emmerik, T., van der Ent, R., Schmidt, C., &amp; Lebreton, L. (2021). More than 1000 rivers account for 80% of global riverine plastic emissions into the ocean. <i>Science Advances, 7</i>(18), eabd5803.</li>
+<li>Nielsen, F. Å. (2011). A new ANEW: Evaluation of a word list for sentiment analysis in microblogs. <i>ESWC2011 Workshop on Making Sense of Microposts</i>.</li>
+<li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830.</li>
+<li>Picard, R. W. (1997). <i>Affective Computing</i>. MIT Press.</li>
+<li>Google. <i>YouTube Data API v3</i>. developers.google.com/youtube/v3</li>
+<li>Anthropic. <i>Claude</i>, used for AI-assisted labeling with a written rubric (2026).</li>
+<li>Data: public comments from the 16 YouTube videos on the Sources slide, collected November 2026.</li>
+</ul>
+<aside>Our tools and the papers behind them. The video links are on the Sources slide in the dataset section.</aside>
+</section>
+</body></html>

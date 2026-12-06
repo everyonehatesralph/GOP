@@ -1,0 +1,14 @@
+<section id="ethics">
+<p class="eyebrow">Dataset and collection</p>
+<h2>How we followed the ethics rules</h2>
+<table>
+<tr class="head"><th style="width:32%">Rule in the brief</th><th style="width:68%">What we did</th></tr>
+<tr><td>Public data only</td><td>The official API reads public videos only. No logins, no private groups.</td></tr>
+<tr><td>No names or identifiers</td><td>Names, channels and photos are dropped at collection. @mentions become @user, links become [link], emails and phone numbers are deleted.</td></tr>
+<tr><td>Store only text, time and reactions</td><td>Each row keeps an id, the video link, timestamp, likes, the member who collected it, and the text.</td></tr>
+<tr><td>No engagement</td><td>Read-only: we posted, liked and replied to nothing.</td></tr>
+<tr><td>Care with sensitive topics</td><td>Comments over 500 characters, which are often personal stories, were dropped.</td></tr>
+<tr><td>Allowed collection methods</td><td>Official API within its daily quota. No scraping.</td></tr>
+</table>
+<aside>Privacy is handled in code, not by hand: the scrub runs on every comment before anything is saved to disk, so no username ever reaches our files. The comment ids are a hash of the text, not YouTube's ids.</aside>
+</section>

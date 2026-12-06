@@ -1,0 +1,23 @@
+<section id="labels">
+<p class="eyebrow">ML-based analysis</p>
+<h2>Reference labels: AI-assisted, checked by the group</h2>
+<div class="stats">
+<div class="stat stat-neg"><p class="mid">690</p><p class="lbl">negative (53%)</p></div>
+<div class="stat stat-neu"><p class="mid">335</p><p class="lbl">neutral (26%)</p></div>
+<div class="stat stat-pos"><p class="mid">273</p><p class="lbl">positive (21%)</p></div>
+<div class="stat"><p class="mid">96</p><p class="lbl">skipped: off-topic or spam</p></div>
+</div>
+<div class="cols" style="margin-top:48px">
+<div class="col">
+<ol class="small">
+<li>Claude labeled all 1,394 comments with our written rubric: pos, neg, neu or skip, with 8 rules for hard cases (sarcasm counts as negative).</li>
+<li>It worked in 4 batches; we then corrected 5 labels for consistency.</li>
+<li>200 random comments were held out. Each member labels 50 of them blind, without seeing the AI label.</li>
+</ol>
+</div>
+<div class="col">
+<div class="note"><p><b>Disclosure.</b> The labels used to train and test the models were produced with AI assistance. Human–AI agreement on the 200 blind-labeled comments: [__%], Cohen’s kappa [__].</p></div>
+</div>
+</div>
+<aside>The ML models need correct answers to learn from. Labeling 1,394 comments by hand was not feasible in our time, so we used AI-assisted labeling with a written rubric, and we check it: each member labels 50 comments without seeing the AI’s answer, and we report how often we agree. Fill in the agreement and kappa from ml_results.txt after re-running step 8. Kappa above about 0.6 is usually called substantial agreement.</aside>
+</section>

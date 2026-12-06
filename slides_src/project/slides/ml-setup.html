@@ -1,0 +1,14 @@
+<section id="ml-setup">
+<p class="eyebrow">ML-based analysis</p>
+<h2>TF-IDF features, two classifiers, one fair test</h2>
+<table class="kv">
+<tr class="head"><th style="width:24%">Part</th><th style="width:76%">Setting</th></tr>
+<tr><td>Input</td><td>The cleaned original comment (no translation), so the model learns Taglish words directly</td></tr>
+<tr><td>Features</td><td>TF-IDF on single words and word pairs, kept if they appear in at least 2 comments: 1,783 terms</td></tr>
+<tr><td>Data</td><td>1,394 comments − 200 held out for verification − 85 skipped = 1,109 labeled comments</td></tr>
+<tr><td>Split</td><td>80/20, keeping the label mix: 887 to train, 222 to test (random seed 42)</td></tr>
+<tr><td>Models</td><td>Logistic Regression with balanced class weights; Multinomial Naive Bayes</td></tr>
+<tr><td>Check</td><td>5-fold cross-validation on macro F1, to make sure one lucky split is not the story</td></tr>
+</table>
+<aside>TF-IDF turns each comment into numbers: a word gets a high weight when it is frequent in that comment but rare across all comments. Balanced class weights stop Logistic Regression from simply favouring the biggest class, negative. The 222 test comments are never seen during training, and the lexicons are graded on the same 222.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="pipeline">
+<p class="eyebrow">Introduction</p>
+<h2>Five steps from raw comments to a verdict</h2>
+<div class="steps">
+<div class="step"><p class="sk">01</p><h3>Collect</h3><p class="sd">Public comments through the YouTube Data API</p><p class="sn">1,394 comments</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">02</p><h3>Preprocess</h3><p class="sd">Clean, tokenize, remove stopwords, lemmatize</p><p class="sn">Taglish-aware</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">03</p><h3>Lexicons</h3><p class="sd">VADER, TextBlob and AFINN on original and English text</p><p class="sn">6 scorings</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">04</p><h3>Machine learning</h3><p class="sd">TF-IDF features with Logistic Regression and Naive Bayes</p><p class="sn">2 models</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="sk">05</p><h3>Compare</h3><p class="sd">Every method graded on the same held-out comments</p><p class="sn">222 test comments</p></div>
+</div>
+<p class="source">Code: Python 3.12 with NLTK, vaderSentiment, TextBlob, AFINN, scikit-learn and matplotlib.</p>
+<aside>This is the whole project on one slide. Each later section covers one of these steps. The key design choice is step 5: every method, lexicon or ML, is graded on exactly the same 222 comments that no model saw during training, so the comparison is fair.</aside>
+</section>

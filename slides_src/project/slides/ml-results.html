@@ -1,0 +1,30 @@
+<section id="ml-results">
+<p class="eyebrow">ML-based analysis</p>
+<h2>Logistic Regression wins: macro F1 0.72 vs 0.63</h2>
+<div class="cols">
+<div class="col" style="flex:1.15">
+<table>
+<tr class="head"><th style="width:46%">On 222 test comments</th><th style="width:27%">Log. Regression</th><th style="width:27%">Naive Bayes</th></tr>
+<tr><td>Accuracy</td><td>0.725</td><td>0.698</td></tr>
+<tr><td>Macro precision</td><td>0.721</td><td>0.756</td></tr>
+<tr><td>Macro recall</td><td>0.725</td><td>0.607</td></tr>
+<tr><td>Macro F1</td><td>0.720</td><td>0.634</td></tr>
+<tr><td>5-fold CV macro F1</td><td>0.70 ± 0.03</td><td>0.65 ± 0.04</td></tr>
+<tr><td>Neutral recall</td><td>0.71</td><td>0.29</td></tr>
+</table>
+<p class="small" style="margin-top:28px">Naive Bayes leans toward the biggest class: it called 40 of 58 neutral comments negative.</p>
+</div>
+<div class="col">
+<p class="axis-note" style="margin-bottom:12px">Logistic Regression confusion matrix (rows = true label)</p>
+<div class="cm">
+<div class="cm-row"><p class="cm-lab"></p><p class="cm-head">neg</p><p class="cm-head">neu</p><p class="cm-head">pos</p></div>
+<div class="cm-row"><p class="cm-lab">negative</p><div class="cm-cell cm-hi"><p class="cn">86</p><p class="cp">73%</p></div><div class="cm-cell cm-mid"><p class="cn">26</p><p class="cp">22%</p></div><div class="cm-cell cm-min"><p class="cn">6</p><p class="cp">5%</p></div></div>
+<div class="cm-row"><p class="cm-lab">neutral</p><div class="cm-cell cm-mid"><p class="cn">14</p><p class="cp">24%</p></div><div class="cm-cell cm-hi"><p class="cn">41</p><p class="cp">71%</p></div><div class="cm-cell cm-min"><p class="cn">3</p><p class="cp">5%</p></div></div>
+<div class="cm-row"><p class="cm-lab">positive</p><div class="cm-cell cm-lo"><p class="cn">7</p><p class="cp">15%</p></div><div class="cm-cell cm-lo"><p class="cn">5</p><p class="cp">11%</p></div><div class="cm-cell cm-hi"><p class="cn">34</p><p class="cp">74%</p></div></div>
+</div>
+<p class="axis-note" style="margin-top:12px">Columns = predicted. Percent = share of the row.</p>
+</div>
+</div>
+<p class="source">Full report: ml_results.txt · images: confusion_matrix.png</p>
+<aside>Macro scores average the three classes equally, so a model cannot win by guessing negative every time. Logistic Regression gets 71 to 74 percent of every class right. Its main confusion is negative versus neutral: 26 negative comments were read as neutral, mostly calm complaints. Naive Bayes has the higher precision but misses most neutral comments. Cross-validation gives the same ranking, so this is not one lucky split.</aside>
+</section>

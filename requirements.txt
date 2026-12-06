@@ -1,0 +1,10 @@
+requests>=2.31
+pandas>=2.1
+numpy>=1.26
+nltk>=3.8
+emoji>=2.10
+vaderSentiment>=3.3.2
+textblob>=0.18
+afinn>=0.1
+scikit-learn>=1.4
+matplotlib>=3.8

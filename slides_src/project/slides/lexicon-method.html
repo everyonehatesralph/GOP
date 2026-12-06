@@ -1,0 +1,17 @@
+<section id="lexicon-method">
+<p class="eyebrow">Lexicon-based analysis</p>
+<h2>Three lexicons, two versions of each comment</h2>
+<table>
+<tr class="head"><th style="width:18%">Lexicon</th><th style="width:50%">How it scores a comment</th><th style="width:32%">Label rule</th></tr>
+<tr><td>VADER</td><td>Rule-based and built for social media: word valence plus capitals, “!!!”, negation and emoji</td><td>compound ≥ 0.05 positive, ≤ −0.05 negative</td></tr>
+<tr><td>TextBlob</td><td>Averages the polarity of the words it knows, mostly adjectives</td><td>polarity &gt; 0 positive, &lt; 0 negative</td></tr>
+<tr><td>AFINN</td><td>Adds up word scores from −5 to +5</td><td>sum &gt; 0 positive, &lt; 0 negative</td></tr>
+<tr><td>Majority vote</td><td>The label at least two of the three agree on</td><td>all three differ: neutral</td></tr>
+</table>
+<div class="cols" style="margin-top:48px">
+<div class="col card"><h3>Original text</h3><p class="ct">The comment as written, mostly Taglish. Shows what the lexicons do out of the box.</p></div>
+<div class="col card"><h3>English translation</h3><p class="ct">The same comment through Google Translate. Gives the lexicons words they know.</p></div>
+</div>
+<p class="source">Output: lexicon_results.csv (scores and labels for all 1,394 comments), lexicon_summary.txt</p>
+<aside>Lexicons need no training: they look words up in a dictionary of scores. That makes them fast and cheap, but they only know English. So we ran each lexicon twice, on the original comment and on its English translation, to measure how much the language barrier costs.</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="preprocessing-notes">
+<p class="eyebrow">Preprocessing</p>
+<h2>Making the cleaning work for Taglish</h2>
+<div class="grid2">
+<div class="card"><h3>Three stopword lists</h3><p class="ct">English (NLTK) plus our own Filipino and Bisaya lists. Negations such as hindi, wala, dili and not are kept, because they flip sentiment.</p></div>
+<div class="card"><h3>Emoji become words</h3><p class="ct">😫 becomes tired_face and 😂 becomes face_with_tears_of_joy, so the models can learn from them. Text-speak like “tlga” and “wla” is expanded to talaga and wala.</p></div>
+<div class="card"><h3>Protected Filipino words</h3><p class="ct">WordNet only knows English: it turned “mas” into “ma” and “batas” into “bata”. We protect 18 such words. It still turns “ate” (older sister) into “eat”.</p></div>
+<div class="card"><h3>English copy for the lexicons</h3><p class="ct">Every comment was also machine-translated to English with Google Translate, because the three lexicons know English words only. The ML models use the original text.</p></div>
+</div>
+<aside>Off-the-shelf NLP tools assume English. Most of our comments mix Tagalog, Bisaya and English, so we adapted each step. The “ate” to “eat” case shows the limit: an English lemmatizer cannot know a Filipino word that happens to look like an English one.</aside>
+</section>

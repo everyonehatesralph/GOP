@@ -1,0 +1,23 @@
+<section id="comparison">
+<p class="eyebrow">Comparison and discussion</p>
+<h2>ML beats every lexicon: 0.72 F1 vs at most 0.51</h2>
+<div class="legend">
+<div class="lg"><div class="sw hb-ml"></div><p class="lt">machine learning</p></div>
+<div class="lg"><div class="sw hb-en"></div><p class="lt">lexicon on English translation</p></div>
+<div class="lg"><div class="sw hb-orig"></div><p class="lt">lexicon on original text</p></div>
+</div>
+<div class="hbars">
+<div class="hrow"><p class="hl">Logistic Regression</p><div class="hb hb-ml" style="width:864px"></div><p class="hv">0.72</p></div>
+<div class="hrow"><p class="hl">Naive Bayes</p><div class="hb hb-ml" style="width:761px"></div><p class="hv">0.63</p></div>
+<div class="hrow"><p class="hl">AFINN · English</p><div class="hb hb-en" style="width:616px"></div><p class="hv">0.51</p></div>
+<div class="hrow"><p class="hl">Majority vote · English</p><div class="hb hb-en" style="width:606px"></div><p class="hv">0.51</p></div>
+<div class="hrow"><p class="hl">VADER · English</p><div class="hb hb-en" style="width:595px"></div><p class="hv">0.50</p></div>
+<div class="hrow"><p class="hl">AFINN · original</p><div class="hb hb-orig" style="width:509px"></div><p class="hv">0.42</p></div>
+<div class="hrow"><p class="hl">TextBlob · English</p><div class="hb hb-en" style="width:496px"></div><p class="hv">0.41</p></div>
+<div class="hrow"><p class="hl">VADER · original</p><div class="hb hb-orig" style="width:486px"></div><p class="hv">0.41</p></div>
+<div class="hrow"><p class="hl">Majority vote · original</p><div class="hb hb-orig" style="width:482px"></div><p class="hv">0.40</p></div>
+<div class="hrow"><p class="hl">TextBlob · original</p><div class="hb hb-orig" style="width:431px"></div><p class="hv">0.36</p></div>
+</div>
+<p class="source">Macro F1 on the same 222 test comments. Gaps under about 0.03 are noise.</p>
+<aside>This answers question 1: Logistic Regression performed best. All ten methods were graded on the same 222 comments. Translating to English helps every lexicon, by 0.05 to 0.10 F1, but even the best lexicon stays far below both ML models. AFINN, VADER and the majority vote on English are effectively tied.</aside>
+</section>

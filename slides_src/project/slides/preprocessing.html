@@ -1,0 +1,14 @@
+<section id="preprocessing">
+<p class="eyebrow">Preprocessing</p>
+<h2>Four cleaning steps, shown on two real comments</h2>
+<table>
+<tr class="head"><th style="width:20%">Step</th><th style="width:46%">English comment</th><th style="width:34%">Taglish comment</th></tr>
+<tr><td>Original</td><td>A big round of applause for the people who keep voting for politicians like this.</td><td>Grabe ka ,mayor 😫😫😫😫</td></tr>
+<tr><td>1 Normalize</td><td>a big round of applause for the people who keep voting for politicians like this.</td><td>grabe ka ,mayor tired_face ×4</td></tr>
+<tr><td>2 Tokenize</td><td>big · round · of · applause · for · the · people · who · keep · voting · for · politicians · like · this</td><td>grabe · ka · mayor · tired_face ×4</td></tr>
+<tr><td>3 Stopwords out</td><td>big · round · applause · people · keep · voting · politicians · like</td><td>grabe · mayor · tired_face ×4</td></tr>
+<tr><td>4 Lemmatize</td><td>big · round · applause · people · keep · vote · politician · like</td><td>grabe · mayor · tired_face ×4</td></tr>
+</table>
+<p class="source">Saved in cleaned_comments.csv, one column per step. Average comment after cleaning: 11.8 tokens.</p>
+<aside>Normalizing lowercases the text and turns each emoji into a word, so 😫 becomes tired_face. Tokenizing splits the words and drops punctuation. Stopword removal takes out words like the, of, ka and ang. Lemmatizing reduces words to their base form: voting becomes vote. Note that the first comment is sarcastic; no cleaning step can catch that, which matters later.</aside>
+</section>

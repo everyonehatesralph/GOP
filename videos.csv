@@ -1,0 +1,23 @@
+url,member
+# Proposed split: 4 videos per member, PH garbage topics only (no flood control, no disaster/death videos).
+# Edit freely, then run: .\.venv\Scripts\python scripts\02_collect_youtube.py --max-per-video 100
+# M1 - Manila Bay and littering
+https://www.youtube.com/watch?v=pIkxVmnwe_c,M1
+https://www.youtube.com/watch?v=AEzSqRi6jYs,M1
+https://www.youtube.com/watch?v=FnOC081b6zs,M1
+https://www.youtube.com/watch?v=yxWyopOdo3c,M1
+# M2 - solutions and discipline (includes the "cleanest city" video for positive comments)
+https://www.youtube.com/watch?v=Do_muFf0gmA,M2
+https://www.youtube.com/watch?v=6QFP7ROOkB4,M2
+https://www.youtube.com/watch?v=OdHY9s5Pi7g,M2
+https://www.youtube.com/watch?v=Uf6hul2Hhdg,M2
+# M3 - plastic and sachet culture
+https://www.youtube.com/watch?v=pSUBRHLRaDw,M3
+https://www.youtube.com/watch?v=I6wASalkhqQ,M3
+https://www.youtube.com/watch?v=wjGBN2ZbdJE,M3
+https://www.youtube.com/watch?v=MQvS1L-9iqg,M3
+# M4 - garbage crisis and waste-to-energy
+https://www.youtube.com/watch?v=_RcawiNYiR8,M4
+https://www.youtube.com/watch?v=IQy9gElUcLw,M4
+https://www.youtube.com/watch?v=k4eglnhfWCk,M4
+https://www.youtube.com/watch?v=2MLsUs21oOs,M4
