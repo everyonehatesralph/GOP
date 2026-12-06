@@ -1,0 +1,63 @@
+Lexicon-based sentiment summary  (n = 1042 comments, 1042 translated)
+
+Label distribution (%) on original text:
+               negative  neutral  positive
+VADER              18.1     65.5      16.3
+TextBlob            9.5     72.8      17.7
+AFINN              16.5     66.2      17.3
+Majority vote      13.5     70.3      16.1
+
+Label distribution (%) on English translation:
+               negative  neutral  positive
+VADER              36.9     28.9      34.2
+TextBlob           25.2     36.2      38.6
+AFINN              48.5     22.4      29.2
+Majority vote      38.4     30.9      30.7
+
+VADER: same label before and after translation for 51% of comments
+TextBlob: same label before and after translation for 55% of comments
+AFINN: same label before and after translation for 49% of comments
+
+Agreement between lexicons (same label, % of comments):
+  VADER vs TextBlob: 56%
+  VADER vs AFINN: 73%
+  TextBlob vs AFINN: 53%
+
+Most negative (VADER):
+  -0.935  Dapat kasi criminal offense na ang magtapon ng basura. Walang silbi ang detention ng ilang oras o pyansa lang. Dapat may karampatang parusa.
+          EN: Dumping garbage should be a criminal offense. Detention for a few hours or simply paying bail is useless. There should be an appropriate punishment.
+  -0.902  This illegal dumping openly violates environmental laws and threatens us all!
+  -0.894  Who suffers if you kill the environment? It’s the POOR!
+          EN: Who suffers when you destroy the environment? THE POOR!
+  -0.893  Nakakahiya talaga ang ginagawa nang gobyerno ngayon. Magaling lang sila manira. Pero when it comes to addressing oil crisis, inflation, fdi, debt-gdp ratio, unemployment, etc wala sila ginagawa.
+          EN: What the government is doing now is truly embarrassing. They are good only at destroying others. But when it comes to addressing the oil crisis, inflation, foreign direct investment, the debt-to-GDP ratio, unemployment, and so on, they do nothing.
+  -0.869  ito baka nakakalimutan niyo #1 sa lahat Worst of Worst .
+          EN: Maybe you have forgotten this: it's number one of the worst of the worst.
+
+Most positive (VADER):
+  +0.915  This is a motive to feel proud of. A clean town means that community cares for the health an wellbeing of the community. Excellent!
+  +0.914  Nag re reflect tlga Ang kapaligiran sa mga Naka upo ..kung maganda Ang pag papalakad maganda din Ang kapaligiran .. .kung Ang bay walk na linis kaya din Yan linisin nasa mag papa tupad lng Yan ..simulan nyo wag nyo Basta Sabihin lng .
+          EN: The environment really reflects the people in office. If it is managed well, the surroundings will also be beautiful. If they can keep the baywalk clean, they can clean this place too. It just depends on those responsible for enforcement. Start doing it instead of just talking about it.
+  +0.905  I really love how the Waste Manager was clearly knowledgeable and, above all, he was SO PROUD of what he is doing.
+  +0.898  Good day everyone ,llahat ng tao ay responsible sa mga nangyayari sa lipunan ang daming batas at ordinansa d naiipapatupad ng maayos lagyan nyo ng pangil ang batas mas mahigpit mas may mahusay na pakikusangkot ng komunidad at mamamayan, unahin sa tahanan papunta sa komunidad at sa pangkalahatan
+          EN: Good day, everyone. All people are responsible for what happens in society. We have many laws and ordinances, but they are not properly enforced. Give the laws real teeth: make enforcement stricter and encourage better community and citizen involvement. Start at home, then move to the community and society as a whole.
+  +0.896  Kelan pa kaya tayo magkakaroon ng displina na alagaan ang ating kapaligiran. Mas maganda tingnan kung malinis, maayos at may malasakit bawat isa sa kapaligiran.
+          EN: When will we finally learn to be disciplined and take care of our surroundings? Everything looks better when it is clean, orderly, and when everyone cares for the environment.
+
+Neutral on the original but not after translation (the lexicons missed the Filipino words):
+  [negative] Kasalanan nman yan ni sarah pustahan tayo sisihin nman nila
+          EN: That's Sarah's fault, I bet they'll blame her again.
+  [positive] Na limpyo naman tana ni kadtong sa panahon ni Duterte..bisan unsaon og limpyo kung mga bilasa jud Ang namoyo diha bisan asa labay Ang basura mao Ng mobalik ra gihapon Ang mga basura sainyo kamo Ra japon mag antos..
+          EN: It was clean during Duterte's time... No matter how much you clean, if the people living there are filthy and throw garbage anywhere, the trash will just come back and you'll suffer again.
+  [positive] Si Marcos lang naka gawa nyan hahahaha
+          EN: Only Marcos could have done that, hahaha.
+  [negative] DUTERTE naman pud ang sala ani.. klaro kaayo.
+          EN: Duterte is to blame for this again... it's very obvious.
+  [negative] Marcos bangag legacy...
+          EN: Marcos's stupid legacy...
+  [negative] Resulta sa mga walay disiplina pataka ug labay sa basura
+          EN: The result of people who lack discipline and carelessly throw garbage around.
+  [negative] Ayan nangyari sa KAKANAKAW sa flood Control budget.. ipasok nyo yang basura Kay redon sa ILONG nya, bka magkasya pa yan sa laki Ng ILONG nya
+          EN: This is what happened because of the stolen flood-control budget. Put that garbage in Redon's nose; maybe it will fit because his nose is so big.
+  [negative] Awittttt. Nilinisan ng previous, ibinalik ng current
+          EN: What a shame. The previous administration cleaned it, and the current one let it return.

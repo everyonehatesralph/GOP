@@ -8,3 +8,4 @@ textblob>=0.18
 afinn>=0.1
 scikit-learn>=1.4
 matplotlib>=3.8
+openpyxl>=3.1

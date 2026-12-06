@@ -1,4 +1,4 @@
-# Secrets: never upload. Each member makes their own .env from .env.example.
+# Secrets: never upload.
 .env
 
 # Python virtual environment and caches (rebuilt with: pip install -r requirements.txt)
